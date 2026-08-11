@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Eeca Notícias</title>
+    
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="style.css" />
+    
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+</head>
+<body>
+
+    <!-- ===== CABEÇALHO ===== -->
+    <header>
+        <div class="cabecalho-conteudo">
+            <h1>
+                Eeca Notícias
+                <span id="badgeAdmin" class="badge-admin">👑 ADMIN</span>
+            </h1>
+        </div>
+    </header>
+
+    <!-- ===== MENU ===== -->
+    <nav>
+        <a onclick="scrollToTop()">🏠 Início</a>
+        <a onclick="scrollToSection('contato')">📬 Contato</a>
+        <a onclick="abrirLoginAdmin()">🔐 Área Admin</a>
+        <a id="linkPublicar" class="admin-menu" onclick="mostrarPainel()">📝 Publicar Notícia</a>
+        <a id="linkSair" class="admin-menu" onclick="fazerLogout()" style="color:#ff6b6b;">🚪 Sair Admin</a>
+    </nav>
+
+    <!-- ===== MODAL LOGIN ===== -->
+    <div id="modalLoginAdmin" class="modal-login">
+        <div class="login-box">
+            <h2>🔐 Área do Administrador</h2>
+            <p>Entre com seu usuário e senha.</p>
+            <form onsubmit="return fazerLogin(event)">
+                <label for="usuarioLogin">👤 Usuário</label>
+                <input type="text" id="usuarioLogin" placeholder="Digite seu usuário" autocomplete="username" />
+
+                <label for="senhaLogin">🔑 Senha</label>
+                <input type="password" id="senhaLogin" placeholder="Digite sua senha" autocomplete="current-password" />
+
+                <button type="submit" class="btn-login">🔐 Entrar</button>
+                <button type="button" class="btn-fechar-login" onclick="fecharLoginAdmin()">Cancelar</button>
+            </form>
+            <div id="mensagemLogin" class="mensagem-login"></div>
+        </div>
+    </div>
+
+    <!-- ===== CONTAINER PRINCIPAL ===== -->
+    <div class="container">
+
+        <!-- PAINEL ADMIN -->
+        <div class="painel-admin" id="painelAdmin">
+            <h2>📝 Publicar Nova Notícia</h2>
+            <label for="tituloNoticia">Título da Notícia *</label>
+            <input type="text" id="tituloNoticia" placeholder="Digite o título da notícia" />
+
+            <label for="imagemNoticia">URL da Imagem (opcional)</label>
+            <input type="url" id="imagemNoticia" placeholder="https://exemplo.com/imagem.jpg" />
+
+            <label for="textoNoticia">Texto da Notícia *</label>
+            <textarea id="textoNoticia" placeholder="Digite o conteúdo da notícia aqui..."></textarea>
+
+            <button class="btn-publicar" onclick="publicarNoticia()">📰 Publicar Notícia</button>
+            <div id="mensagemAdmin" class="mensagem-admin"></div>
+        </div>
+
+        <!-- ÁREA DE NOTÍCIAS -->
+        <div id="areaNoticias">
+            <div id="semNoticias" class="sem-noticias">
+                <h2>📰 Nenhuma notícia publicada</h2>
+                <p>As notícias publicadas pelo administrador aparecerão aqui.</p>
+            </div>
+        </div>
+
+        <!-- CONTATO -->
+        <section id="contato">
+            <h2>📬 Contato</h2>
+            <p>Email: 00001133613536sp@al.educacao.sp.gov.br</p>
+            <p>WhatsApp: (15) 98108-2897</p>
+            <p>Telefone: (14) 3882-0502</p>
+        </section>
+    </div>
+
+    <!-- ===== RODAPÉ ===== -->
+    <footer>
+        <p>&copy; 2026 Eeca Notícias. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- ===== JAVASCRIPT EXTERNO ===== -->
+    <script src="script.js"></script>
+</body>
+</html>
